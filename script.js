@@ -61,7 +61,7 @@
     const s = smooth(t);
     target = {x:lerp(a.x,b.x,s),y:lerp(a.y,b.y,s),r:lerp(a.r,b.r,s),light:lerp(a.light,b.light,s),spin:lerp(a.spin,b.spin,s)};
     const active = t>.55 ? i+1 : i;
-    chapter.textContent = String(Math.min(active+1,5)).padStart(2,'0');
+    chapter.textContent = String(Math.min(active+1,6)).padStart(2,'0');
     scrollT = clamp(y/Math.max(1,document.documentElement.scrollHeight-viewport),0,1);
     progressLine.style.transform = 'scaleY('+scrollT+')';
     if (lastScrollY!==y) {
