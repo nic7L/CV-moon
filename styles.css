@@ -298,3 +298,224 @@ a.project-row:hover,.project-row:focus-visible{padding-left:25px;background:rgba
 @media(max-width:900px){.experience-grid{gap:13px}.experience-feature{padding:22px 20px}.achievement-strip{grid-template-columns:1fr 1fr}.achievement-strip>a{grid-column:1/-1;justify-self:start}}
 @media(max-width:760px){.scene-achievements{padding-top:100px;padding-bottom:80px}.experience-grid{grid-template-columns:1fr;gap:12px;margin-top:26px}.experience-feature{padding:21px 18px}.experience-feature h3{font-size:27px}.achievement-strip{grid-template-columns:1fr;gap:17px;padding:18px}.achievement-strip>a{grid-column:auto}.market-disclaimer{text-align:left;font-size:10px;margin-top:17px}}
 @media(prefers-reduced-motion:reduce){.experience-feature{transition:none!important;transform:none!important}}
+
+
+
+/* Frosted-glass surface system — desktop and mobile */
+:root{
+  --glass-fill:rgba(222,233,252,.075);
+  --glass-fill-strong:rgba(224,236,255,.115);
+  --glass-edge:rgba(225,237,255,.22);
+  --glass-edge-soft:rgba(225,237,255,.12);
+  --glass-text:#eef4ff;
+  --glass-muted:#c2cde0;
+  --glass-shadow:0 18px 48px rgba(0,0,0,.22),0 3px 12px rgba(2,7,18,.18);
+}
+.experience-feature,
+.career-target,
+.quote-pair blockquote,
+.qr-card,
+.capability-block,
+.competency-panel,
+.planned-project,
+.semester-card,
+.commitment,
+.achievement-strip,
+.profile-facts div,
+.action-item{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid var(--glass-edge-soft);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(223,235,255,.105),rgba(109,133,177,.045) 48%,rgba(7,13,25,.34));
+  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+.experience-feature:before,
+.career-target:before,
+.quote-pair blockquote:before,
+.qr-card:before,
+.capability-block:before,
+.competency-panel:before,
+.planned-project:before,
+.semester-card:before,
+.commitment:before,
+.achievement-strip:before,
+.profile-facts div:before,
+.action-item:before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:48%;
+  pointer-events:none;
+  z-index:-1;
+  background:linear-gradient(118deg,rgba(255,255,255,.105),rgba(206,226,255,.025) 42%,transparent 76%);
+  opacity:.72;
+}
+.experience-feature:after,
+.career-target:after,
+.quote-pair blockquote:after,
+.qr-card:after,
+.capability-block:after,
+.competency-panel:after,
+.planned-project:after,
+.semester-card:after,
+.commitment:after,
+.achievement-strip:after,
+.profile-facts div:after,
+.action-item:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:12%;
+  width:42%;
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(239,246,255,.48),transparent);
+}
+.experience-feature,
+.career-target,
+.quote-pair blockquote,
+.qr-card,
+.competency-panel,
+.commitment,
+.achievement-strip{
+  padding:clamp(20px,2.2vw,30px);
+}
+.experience-feature:hover,
+.career-target:hover,
+.semester-card:hover{
+  border-color:rgba(226,239,255,.36);
+  background:linear-gradient(145deg,rgba(225,238,255,.15),rgba(114,143,194,.075) 52%,rgba(7,13,25,.36));
+  box-shadow:0 24px 58px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.19);
+}
+.career-target.primary{
+  border-color:rgba(224,238,255,.38);
+  background:linear-gradient(145deg,rgba(211,229,255,.17),rgba(114,143,194,.075) 55%,rgba(7,13,25,.36));
+}
+.quote-pair blockquote{
+  border-color:var(--glass-edge);
+  background:linear-gradient(135deg,rgba(222,235,255,.13),rgba(101,128,177,.055) 58%,rgba(7,13,25,.3));
+}
+.experience-feature p,
+.career-target p,
+.profile-facts strong,
+.action-item p,
+.planned-project>p,
+.semester-card p,
+.quote-pair blockquote p{
+  color:var(--glass-muted);
+}
+.experience-type,
+.experience-tags span,
+.career-target>span,
+.quote-pair blockquote span,
+.block-label,
+.semester-card>span{
+  color:#c8d7ef;
+}
+.experience-tags span{
+  border-radius:999px;
+  background:rgba(221,234,255,.055);
+  border-color:rgba(221,234,255,.18);
+  padding:7px 11px;
+}
+.achievement-strip{
+  border-color:var(--glass-edge);
+  background:linear-gradient(110deg,rgba(220,233,255,.105),rgba(105,131,180,.045) 58%,rgba(6,12,23,.34));
+}
+.capability-block,
+.competency-panel,
+.planned-project,
+.semester-card,
+.commitment{
+  padding:23px;
+}
+.capability-block{border-top:1px solid var(--glass-edge)}
+.competency-panel{border-top:1px solid var(--glass-edge)}
+.planned-project{border-top:1px solid var(--glass-edge)}
+.semester-card{border-top:1px solid var(--glass-edge);min-height:170px}
+.commitment{border-top:1px solid var(--glass-edge)}
+.profile-facts{border:0;display:grid;gap:9px}
+.profile-facts div{padding:16px 18px;border:1px solid var(--glass-edge-soft)}
+.action-list{border:0;display:grid;gap:9px}
+.action-item{padding:17px 18px;border:1px solid var(--glass-edge-soft);grid-template-columns:45px 1fr}
+.qr-card{
+  border-color:var(--glass-edge);
+  background:linear-gradient(145deg,rgba(224,237,255,.15),rgba(93,119,167,.07) 48%,rgba(5,10,20,.58));
+}
+.qr-card img{box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tag-list span{
+  border-radius:999px;
+  background:rgba(221,234,255,.07);
+  border-color:rgba(221,234,255,.22);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.project-row{
+  border-radius:12px;
+  padding-left:18px;
+  padding-right:18px;
+}
+a.project-row:hover,.project-row:focus-visible{
+  background:linear-gradient(105deg,rgba(221,234,255,.12),rgba(110,138,190,.045));
+  box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.goal-band{
+  padding:24px 22px;
+  margin:8px 0;
+  border:1px solid var(--glass-edge-soft);
+  border-radius:14px;
+  background:linear-gradient(110deg,rgba(222,235,255,.075),rgba(8,14,27,.18));
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.socials a,.achievement-strip>a,.email{
+  text-decoration-color:rgba(219,233,255,.58);
+  text-underline-offset:6px;
+}
+@media(min-width:761px){
+  .experience-grid{gap:22px}
+  .experience-feature{min-height:260px}
+  .career-target-grid{gap:18px}
+  .planned-grid{gap:20px}
+  .semester-grid{gap:18px}
+}
+@media(max-width:760px){
+  .experience-feature,.career-target,.quote-pair blockquote,.qr-card,
+  .capability-block,.competency-panel,.planned-project,.semester-card,
+  .commitment,.achievement-strip{border-radius:13px}
+  .experience-feature,.career-target,.quote-pair blockquote,.qr-card,
+  .competency-panel,.commitment{padding:19px}
+  .capability-block,.planned-project,.semester-card{padding:19px}
+  .profile-facts div{padding:14px 15px}
+  .action-item{padding:15px}
+  .goal-band{padding:18px 16px;margin:9px 0}
+  .project-row{padding-left:12px;padding-right:12px}
+}
+@media(max-width:420px){
+  .experience-feature,.career-target,.quote-pair blockquote,.qr-card,
+  .capability-block,.competency-panel,.planned-project,.semester-card,
+  .commitment,.achievement-strip{padding:16px}
+  .career-target-grid{gap:9px}
+  .career-target h3{overflow-wrap:anywhere}
+  .goal-band{padding:16px 14px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .experience-feature,.career-target,.quote-pair blockquote,.qr-card,
+  .capability-block,.competency-panel,.planned-project,.semester-card,
+  .commitment,.achievement-strip,.profile-facts div,.action-item,.goal-band{
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:rgba(17,27,45,.94);
+  }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .experience-feature,.career-target,.quote-pair blockquote,.qr-card,
+  .capability-block,.competency-panel,.planned-project,.semester-card,
+  .commitment,.achievement-strip,.profile-facts div,.action-item,.goal-band{
+    background:rgba(16,25,42,.94);
+  }
+}
