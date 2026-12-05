@@ -237,4 +237,55 @@
     setTimeout(()=>{if(loader){loader.classList.add('hidden');setTimeout(()=>loader.remove(),1300);}},380);
   }
   setTimeout(endLoading,1700);
+
+  // Portfolio interactions are layered on top of the original lunar-orbit engine.
+  // The moon phase, camera, drag and WebGL rendering logic above remain unchanged.
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach((item, index) => {
+      item.style.animationDelay = Math.min(index % 4, 3) * 65 + 'ms';
+      revealObserver.observe(item);
+    });
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
+  }
+
+  const pointerFine = matchMedia('(hover: hover) and (pointer: fine)');
+  if (pointerFine.matches) {
+    let pointerFrame = 0;
+    document.addEventListener('pointermove', event => {
+      if (pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        root.style.setProperty('--pointer-x', event.clientX + 'px');
+        root.style.setProperty('--pointer-y', event.clientY + 'px');
+        document.body.classList.add('pointer-active');
+        pointerFrame = 0;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
+  }
+
+  const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
+  if ('IntersectionObserver' in window && navLinks.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      });
+    }, { rootMargin: '-42% 0px -48% 0px' });
+    sections.forEach(section => navObserver.observe(section));
+  }
 })();
