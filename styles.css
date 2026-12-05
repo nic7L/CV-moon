@@ -866,3 +866,49 @@ button,.hero-actions a{min-height:44px}
   html{scroll-behavior:auto}
   .ambient-field:before,.ambient-field:after{animation:none}
 }
+
+
+/* TOOLKIT — clear categories without blending tool families */
+.toolkit-groups{
+  display:grid;
+  gap:22px;
+  margin-top:25px;
+}
+.toolkit-group{
+  padding-top:17px;
+  border-top:1px solid rgba(232,235,242,.15);
+}
+.toolkit-group:first-child{
+  padding-top:0;
+  border-top:0;
+}
+.toolkit-group h4{
+  margin:0 0 12px;
+  color:#eef0f4;
+  font-size:12px;
+  line-height:1.5;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.toolkit-group .tag-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.toolkit-group .tag-list span{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:7px 11px;
+  font-size:12px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+  .toolkit-groups{gap:19px;margin-top:21px}
+  .toolkit-group{padding-top:15px}
+  .toolkit-group h4{font-size:11px;margin-bottom:10px}
+  .toolkit-group .tag-list{gap:7px}
+  .toolkit-group .tag-list span{font-size:12px;min-height:36px;padding:8px 10px}
+}
