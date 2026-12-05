@@ -276,3 +276,25 @@ a.project-row:hover,.project-row:focus-visible{padding-left:25px;background:rgba
 @media(max-width:760px){.quote-pair{grid-template-columns:1fr;gap:12px;margin-top:25px}.quote-pair blockquote{padding:15px 17px}.career-targets{margin-bottom:48px}.career-target-grid{gap:12px}.career-target{padding:16px 13px}.career-target h3{font-size:19px}.qr-card{width:min(100%,420px);max-width:420px}.qr-card img{width:min(72vw,280px)}}
 @media(max-width:520px){.career-target-grid{grid-template-columns:1fr 1fr}.career-target>span{font-size:8px}.career-target h3{font-size:17px;overflow-wrap:anywhere}.career-target p{font-size:10px}.career-targets-heading{align-items:flex-start;flex-direction:column;gap:8px}.qr-card{padding:18px 14px}.qr-card img{width:min(76vw,280px)}}
 @media(prefers-reduced-motion:reduce){.quote-pair,.career-targets,.career-target{animation:none!important;transition:none!important}}
+
+
+/* Independent work and achievement chapter */
+.scene-achievements{padding-top:112px;padding-bottom:100px}
+.achievements-inner{max-width:1240px}
+.experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.experience-feature{min-width:0;position:relative;padding:26px 27px 24px;border-top:1px solid rgba(207,222,248,.34);border-bottom:1px solid rgba(207,222,248,.14);background:linear-gradient(125deg,rgba(116,145,197,.075),rgba(7,11,19,.10));transition:background .35s ease,border-color .35s ease,transform .35s ease}
+.experience-feature:hover{background:linear-gradient(125deg,rgba(116,145,197,.14),rgba(7,11,19,.12));border-color:rgba(207,222,248,.48);transform:translateY(-3px)}
+.experience-type{color:#9eafca;font:600 9px Manrope,sans-serif;letter-spacing:.16em}
+.experience-feature h3{margin:15px 0 12px;font:800 clamp(24px,2.8vw,35px)/1.08 Manrope,sans-serif;letter-spacing:-.035em}
+.experience-feature p{max-width:58ch;margin:0;color:#b8c4d6;font-size:12px;line-height:1.75}
+.experience-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.experience-tags span{padding:6px 9px;border:1px solid rgba(207,222,248,.17);color:#c2cee0;font:500 9px Manrope,sans-serif;letter-spacing:.025em}
+.achievement-strip{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:20px;margin-top:24px;padding:19px 22px;border-top:1px solid rgba(207,222,248,.3);border-bottom:1px solid rgba(207,222,248,.18)}
+.achievement-strip div span{display:block;color:#91a4c3;font:600 8px Manrope,sans-serif;letter-spacing:.15em;margin-bottom:8px}
+.achievement-strip div strong{font:700 15px Manrope,sans-serif}
+.achievement-strip>a{font:600 9px Manrope,sans-serif;letter-spacing:.13em;border-bottom:1px solid rgba(207,222,248,.45);padding-bottom:7px}
+.market-disclaimer{max-width:100%;margin:18px 0 0;text-align:right;color:#8999b3;font-size:9px;line-height:1.65}
+.market-disclaimer strong{color:#c3cee0;font:700 8px Manrope,sans-serif;letter-spacing:.12em}
+@media(max-width:900px){.experience-grid{gap:13px}.experience-feature{padding:22px 20px}.achievement-strip{grid-template-columns:1fr 1fr}.achievement-strip>a{grid-column:1/-1;justify-self:start}}
+@media(max-width:760px){.scene-achievements{padding-top:100px;padding-bottom:80px}.experience-grid{grid-template-columns:1fr;gap:12px;margin-top:26px}.experience-feature{padding:21px 18px}.experience-feature h3{font-size:27px}.achievement-strip{grid-template-columns:1fr;gap:17px;padding:18px}.achievement-strip>a{grid-column:auto}.market-disclaimer{text-align:left;font-size:10px;margin-top:17px}}
+@media(prefers-reduced-motion:reduce){.experience-feature{transition:none!important;transform:none!important}}
