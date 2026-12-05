@@ -1,11 +1,16 @@
 # VERONIC — Immersive Moon CV 🌙
 
-This is the **second original Moon CV version**: a cinematic, interactive WebGL moon experience with lunar-phase lighting, scroll-driven camera movement, drag-to-orbit, textured moon, gentle starfield and all CV sections.
+A professional, multi-section portfolio with the original interactive WebGL moon experience.
 
-It intentionally has **no astronaut, space shuttle, rover, imported 3D models, or extra particle effects**.
+- Profile, capabilities and competency targets
+- Existing projects and clearly labelled planned AI projects
+- Four-year semester roadmap and learn-to-build plans
+- Animated ambient background, subtle cursor spotlight and scroll reveals
+- Responsive desktop and mobile layouts
+
+The lunar orbit engine remains intact: textured moon, scroll-driven camera movement, lunar lighting and drag-to-rotate interaction.
 
 Website: https://nic7l.github.io/CV-moon/
-
 Repository: https://github.com/nic7L/CV-moon
 
-Files: `index.html`, `styles.css`, `script.js`. GitHub Pages deploys from the `main` branch root.
+GitHub Pages deploys from the main branch root.
